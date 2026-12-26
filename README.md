@@ -4,6 +4,21 @@ A public RFC for how multiple humans and AI agents can share project context wit
 
 Languages: [English](README.md) | [简体中文](README.zh-CN.md)
 
+## Try a handoff
+
+Read the [SQLite retry handoff](examples/agent-loop-retry.yaml): it records a reproduction, a risk and a question, all pending review. Validate a single UTF-8 YAML or JSON file locally with Python 3.10+:
+
+```bash
+python -m pip install -r requirements.txt
+python validate.py examples/agent-loop-retry.yaml
+python validate.py examples/confirmed.json
+python -m unittest discover -s tests -v
+```
+
+Try `python validate.py examples/invalid/missing-evidence.json` to see the error at `$.items[0]`. Exit codes: 0 valid, 1 schema violation, 2 input or usage error.
+
+The [draft schema](state-card.schema.json) requires one top-level `summary` and explicit card and item statuses. `stale` is a status. A `confirmed` fact needs a nonempty evidence list or a named reviewer. Validation checks structure, not truth or approval. See the [protocol](protocol.md) for equivalent YAML and JSON examples.
+
 ## The Problem
 
 AI-native work is becoming more fragmented.

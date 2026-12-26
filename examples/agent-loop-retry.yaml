@@ -1,0 +1,19 @@
+id: agent-loop-sqlite-retry
+project: agent-loop-lab
+created_at: "2026-12-26T10:03:11Z"
+created_by: {type: agent, name: code-review}
+summary: "Reproduce duplicate chat history after an interrupted SQLite write. Review pending."
+status: proposed
+items:
+  - type: fact
+    status: proposed
+    text: "At 4c7d510 a local stub model completed one turn. Raising OSError in SQLiteRequestJournal.put produced HTTP 500 with two saved messages. Reopening the same temporary database and retrying the same request ID left four messages."
+    evidence:
+      - "https://github.com/aobo-han/agent-loop-lab/blob/4c7d510f6113c735665ef5dd72f74dc468aa152d/src/agent_loop_lab/api.py#L171-L213"
+      - "https://github.com/aobo-han/agent-loop-lab/blob/4c7d510f6113c735665ef5dd72f74dc468aa152d/src/agent_loop_lab/coordination.py#L72-L98"
+  - type: risk
+    status: proposed
+    text: "A retry can repeat the model call. A database transaction alone cannot undo external effects."
+  - type: open_question
+    status: proposed
+    text: "Should the session version, new messages and replay result commit together? Verify one persisted turn and a stable run ID on subsequent retries."
