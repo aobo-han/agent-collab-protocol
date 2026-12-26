@@ -35,7 +35,7 @@ Each agent session produces one card. Humans review cards during normal project 
 
 - create a state card
 - list cards by project
-- filter by type: fact, assumption, decision, question, risk, blocker, artifact
+- filter by type: fact, assumption, decision, open_question, risk, blocker, artifact, rejected_path
 - mark an item confirmed, challenged, rejected, stale, or superseded
 - attach evidence links
 - show what changed since the last review

@@ -1,0 +1,13 @@
+{
+  "id": "demo-001",
+  "project": "fictional-example",
+  "created_at": "2026-07-04T02:00:00Z",
+  "created_by": {"type": "human", "name": "example-owner"},
+  "summary": "Illustrate review of a sample application.",
+  "status": "proposed",
+  "items": [
+    {"type": "fact", "status": "confirmed", "text": "The sample has a login form.", "evidence": ["src/login.html"]},
+    {"type": "fact", "status": "confirmed", "text": "The sample is internal.", "reviewer": "example-owner"},
+    {"type": "assumption", "status": "stale", "text": "The sample supports only desktop browsers."}
+  ]
+}

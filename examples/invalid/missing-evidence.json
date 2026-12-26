@@ -1,0 +1,11 @@
+{
+  "id": "demo-002",
+  "project": "fictional-example",
+  "created_at": "2026-07-04T02:00:00Z",
+  "created_by": {"type": "agent", "name": "example-agent"},
+  "summary": "An invalid card: a confirmed fact has neither evidence nor a reviewer.",
+  "status": "proposed",
+  "items": [
+    {"type": "fact", "status": "confirmed", "text": "The sample is internal.", "evidence": []}
+  ]
+}

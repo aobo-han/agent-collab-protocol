@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agent-collab-protocol:state-card:0.1.0",
+  "title": "Agent collaboration state card (draft 0.1.0)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "project", "created_at", "created_by", "summary", "status", "items"],
+  "properties": {
+    "id": {"$ref": "#/$defs/text"},
+    "project": {"$ref": "#/$defs/text"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "created_by": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": {"enum": ["human", "agent", "human_agent_session"]},
+        "name": {"$ref": "#/$defs/text"},
+        "human": {"$ref": "#/$defs/text"},
+        "agent": {"$ref": "#/$defs/text"}
+      },
+      "if": {"properties": {"type": {"const": "human_agent_session"}}},
+      "then": {"required": ["human", "agent"]},
+      "else": {"required": ["name"]}
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"private_transcript_available": {"type": "boolean"}}
+    },
+    "summary": {"$ref": "#/$defs/text"},
+    "status": {"$ref": "#/$defs/status"},
+    "items": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/item"}}
+  },
+  "$defs": {
+    "text": {"type": "string", "pattern": "\\S"},
+    "status": {"enum": ["proposed", "confirmed", "challenged", "rejected", "superseded", "stale"]},
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "text", "status"],
+      "properties": {
+        "type": {"enum": ["fact", "assumption", "decision", "open_question", "risk", "blocker", "artifact", "rejected_path"]},
+        "text": {"$ref": "#/$defs/text"},
+        "status": {"$ref": "#/$defs/status"},
+        "evidence": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+        "reviewer": {"$ref": "#/$defs/text"},
+        "owner": {"$ref": "#/$defs/text"},
+        "reason": {"$ref": "#/$defs/text"},
+        "confidence": {"enum": ["low", "medium", "high"]}
+      },
+      "if": {
+        "required": ["type", "status"],
+        "properties": {"type": {"const": "fact"}, "status": {"const": "confirmed"}}
+      },
+      "then": {
+        "anyOf": [
+          {"required": ["evidence"], "properties": {"evidence": {"minItems": 1}}},
+          {"required": ["reviewer"]}
+        ]
+      }
+    }
+  }
+}
