@@ -19,6 +19,18 @@ python -m unittest discover -s tests -v
 
 [Schema 草案 v0.1.0](state-card.schema.json) 要求 `summary` 只放在顶层，卡片和每个条目都要写明状态。`stale` 表示状态。标为 `confirmed` 的事实需要非空证据列表或明确的审核人。校验通过只代表结构符合规范，不代表已核实内容或完成审批。参见[协议中等价的 YAML 和 JSON 示例](protocol.md)。
 
+### 导出与逐条审核
+
+先把示例导出成一份新的 JSON 文件，再在另一份副本中把第 1 条标为有争议：
+
+```bash
+python handoff.py examples/agent-loop-retry.yaml draft.json
+python handoff.py draft.json reviewed.json --item 1 --status challenged --reviewer demo
+python validate.py reviewed.json
+```
+
+条目从 1 开始编号。审核只记录被选中条目的状态和填写的审核人，不验证身份，也不自动批准整张卡。保留原文件即可追溯历史；工具拒绝覆盖已有文件。
+
 ## 问题
 
 AI 原生工作流正在变得越来越碎片化。

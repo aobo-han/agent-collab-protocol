@@ -19,6 +19,21 @@ Try `python validate.py examples/invalid/missing-evidence.json` to see the error
 
 The [draft schema v0.1.0](state-card.schema.json) requires one top-level `summary` and explicit card and item statuses. `stale` is a status. A `confirmed` fact needs a nonempty evidence list or a named reviewer. Validation checks structure, not truth or approval. See the [protocol](protocol.md) for equivalent YAML and JSON examples.
 
+### Export and review
+
+Export the sample to a **new** JSON file. To try an item-level review, mark
+the first claim as disputed in a separate copy:
+
+```bash
+python handoff.py examples/agent-loop-retry.yaml draft.json
+python handoff.py draft.json reviewed.json --item 1 --status challenged --reviewer demo
+python validate.py reviewed.json
+```
+
+Items are numbered from 1. A review records one decision and a supplied name;
+it does not verify identity or approve the whole card. Keep the previous file
+for history. Existing files are never overwritten.
+
 ## The Problem
 
 AI-native work is becoming more fragmented.
