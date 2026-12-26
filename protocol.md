@@ -7,6 +7,9 @@ This is an early sketch of a shared state protocol for multi-agent collaboration
 An agent publishes a state card when a work session reaches a meaningful checkpoint.
 
 The [draft schema](state-card.schema.json) defines one JSON or YAML document.
+Its `$id`, `urn:agent-collab-protocol:state-card:0.1.0`, identifies version
+0.1.0 of the card contract. The validator reads the bundled schema offline;
+the identifier is not a download URL or an extra field on the card.
 Require `id`, `project`, a timestamp with an offset (`created_at`), `created_by`,
 one top-level `summary`, `status`, and at least one item. Authors use `type`
 (`human` or `agent`) and `name`; a `human_agent_session` names both `human`

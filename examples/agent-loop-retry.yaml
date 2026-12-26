@@ -17,3 +17,9 @@ items:
   - type: open_question
     status: proposed
     text: "Should the session version, new messages and replay result commit together? Verify one persisted turn and a stable run ID on subsequent retries."
+  - type: artifact
+    status: proposed
+    text: "PR #3 proposes an atomic SQLite commit. Review pending: check the rollback and restart regression test against the original reproduction."
+    evidence:
+      - "https://github.com/aobo-han/agent-loop-lab/pull/3"
+      - "https://github.com/aobo-han/agent-loop-lab/blob/726b3577b7df95621fc6454c6f5c814d0310d4fa/tests/test_turn_commit.py#L40-L55"

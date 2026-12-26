@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Agent collaboration state card (draft)",
+  "$id": "urn:agent-collab-protocol:state-card:0.1.0",
+  "title": "Agent collaboration state card (draft 0.1.0)",
   "type": "object",
   "additionalProperties": false,
   "required": ["id", "project", "created_at", "created_by", "summary", "status", "items"],

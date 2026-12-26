@@ -6,7 +6,7 @@
 
 ## 试一次交接
 
-先读 [SQLite 重试交接卡](examples/agent-loop-retry.yaml)：它记录了复现过程、风险和待决定的问题，均待审核。用 Python 3.10+ 在本地校验一份 UTF-8 编码的 YAML 或 JSON 文件：
+先读 [SQLite 重试交接卡](examples/agent-loop-retry.yaml)：它把原始复现记录、修复提案和回归测试放在一起，均待审核。用 Python 3.10+ 在本地校验一份 UTF-8 编码的 YAML 或 JSON 文件：
 
 ```bash
 python -m pip install -r requirements.txt
@@ -17,7 +17,7 @@ python -m unittest discover -s tests -v
 
 运行 `python validate.py examples/invalid/missing-evidence.json` 可查看 `$.items[0]` 的错误。退出码：0 通过，1 违反规范，2 输入或用法错误。
 
-[Schema 草案](state-card.schema.json)要求 `summary` 只放在顶层，卡片和每个条目都要写明状态。`stale` 表示状态。标为 `confirmed` 的事实需要非空证据列表或明确的审核人。校验通过只代表结构符合规范，不代表已核实内容或完成审批。参见[协议中等价的 YAML 和 JSON 示例](protocol.md)。
+[Schema 草案 v0.1.0](state-card.schema.json) 要求 `summary` 只放在顶层，卡片和每个条目都要写明状态。`stale` 表示状态。标为 `confirmed` 的事实需要非空证据列表或明确的审核人。校验通过只代表结构符合规范，不代表已核实内容或完成审批。参见[协议中等价的 YAML 和 JSON 示例](protocol.md)。
 
 ## 问题
 
